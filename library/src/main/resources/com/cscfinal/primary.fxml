@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.cscfinal.PrimaryController" styleClass="app-root">
+    <top>
+        <VBox spacing="18" styleClass="topbar">
+            <padding>
+                <Insets top="26" right="34" bottom="20" left="34"/>
+            </padding>
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="14">
+                    <VBox spacing="3">
+                        <Label text="THE LIBRARY" styleClass="eyebrow"/>
+                        <Label text="Your personal library" styleClass="page-title"/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Save" onAction="#saveLibrary" styleClass="toolbar-button"/>
+                    <Button text="Save As…" onAction="#saveLibraryAs" styleClass="toolbar-button"/>
+                    <Button text="Load" onAction="#loadLibrary" styleClass="toolbar-button"/>
+                    <Button text="+  Add a book" onAction="#addBook" styleClass="primary-button"/>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <TextField fx:id="searchField" promptText="Search titles, authors, genres, keywords..." styleClass="search-field"/>
+                    <ComboBox fx:id="genreFilter" prefWidth="160" styleClass="filter-control"/>
+                    <ComboBox fx:id="sortOrder" prefWidth="160" styleClass="filter-control"/>
+                </HBox>
+            </children>
+        </VBox>
+    </top>
+    <center>
+        <HBox spacing="24" styleClass="main-content">
+            <padding>
+                <Insets top="24" right="34" bottom="18" left="34"/>
+            </padding>
+            <children>
+                <VBox spacing="16" HBox.hgrow="ALWAYS" styleClass="shelf-section">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <VBox spacing="3">
+                            <Label text="On your shelf" styleClass="section-title"/>
+                            <Label fx:id="bookCount" text="0 books" styleClass="muted-text"/>
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="shelf-scroll">
+                        <content>
+                            <FlowPane fx:id="bookGrid" hgap="18" vgap="26" styleClass="book-grid">
+                                <padding>
+                                    <Insets top="22" right="20" bottom="30" left="20"/>
+                                </padding>
+                            </FlowPane>
+                        </content>
+                    </ScrollPane>
+                </VBox>
+                <VBox fx:id="detailsPane" spacing="13" prefWidth="310" minWidth="280" styleClass="details-card">
+                    <padding>
+                        <Insets top="22" right="22" bottom="22" left="22"/>
+                    </padding>
+                    <children>
+                        <Label text="BOOK DETAILS" styleClass="eyebrow"/>
+                        <Label fx:id="detailTitle" text="Select a book" wrapText="true" styleClass="detail-title"/>
+                        <Label fx:id="detailAuthor" wrapText="true" styleClass="detail-author"/>
+                        <Label fx:id="detailType" styleClass="detail-pill"/>
+                        <Separator/>
+                        <Label fx:id="detailFacts" wrapText="true" styleClass="detail-facts"/>
+                        <Label text="ABOUT THIS BOOK" styleClass="eyebrow"/>
+                        <Label fx:id="detailSummary" wrapText="true" styleClass="detail-summary"/>
+                        <VBox spacing="6" styleClass="reading-estimate">
+                            <Label text="READING ESTIMATE" styleClass="eyebrow"/>
+                            <Label fx:id="readingTime" wrapText="true" styleClass="reading-time"/>
+                        </VBox>
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <Label text="Your rating"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <ComboBox fx:id="ratingCombo" prefWidth="132"/>
+                        </HBox>
+                        <CheckBox fx:id="favoriteCheck" text="Mark as a favorite"/>
+                        <Button fx:id="removeButton" text="Remove from shelf" onAction="#removeBook" styleClass="remove-button"/>
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="footer-bar">
+            <padding>
+                <Insets top="14" right="34" bottom="18" left="34"/>
+            </padding>
+            <children>
+                <Label text="Reading speed" styleClass="muted-text"/>
+                <TextField fx:id="wpmField" prefWidth="75" promptText="200"/>
+                <Label text="WPM" styleClass="muted-text"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="statsLabel" text="0 on your shelf  ·  0 favorites" styleClass="muted-text"/>
+                <Button text="Rating insights" onAction="#showRatingInsights" styleClass="insights-button"/>
+            </children>
+        </HBox>
+    </bottom>
+</BorderPane>
